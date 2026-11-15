@@ -4,7 +4,7 @@ extends TileMapLayer
 @export var map_width: int = 200
 @export var map_height: int = 50
 @export var cave_threshold: float = 0.2 #higher for small caves
-
+@onready var bgm = $"../AudioStreamPlayer"
 var noise = FastNoiseLite.new()
 
 var mud_source: int = 0
@@ -21,6 +21,10 @@ func _ready():
 	maketerrain()
 	water_timer()
 	drone_box()
+	if Globalization.beeh:
+		bgm.stream = preload("res://goat-simulator.mp3")
+		bgm.volume_db = -1
+		bgm.play()
 func maketerrain():
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
 	noise.frequency = 0.2

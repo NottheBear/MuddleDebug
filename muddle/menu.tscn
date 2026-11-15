@@ -107,8 +107,26 @@ stream = ExtResource("6_l48gv")
 volume_db = -6.79
 parameters/looping = false
 
+[node name="but" type="Button" parent="Control" unique_id=1671285391]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 398.0
+offset_top = 360.0
+offset_right = 724.0
+offset_bottom = 505.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "please stop my ears hurt
+(removes the best eastereg ever)"
+
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Button" to="Control" method="_on_button_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Button2" to="Control" method="_on_button_2_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/Button" to="Control/HBoxContainer/Button" method="_on_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/Button3" to="Control" method="_on_button_3_pressed"]
 [connection signal="timeout" from="Control/Timer" to="Control" method="_on_timer_timeout"]
+[connection signal="pressed" from="Control/but" to="Control" method="_on_but_pressed"]

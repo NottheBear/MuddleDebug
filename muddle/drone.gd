@@ -1,26 +1,67 @@
 extends CharacterBody2D
 
-@export var splotch = Sprite2D
-
+@export var splotch: Sprite2D
+@onready var squeak: AudioStreamPlayer = $AudioStreamPlayer
 const SPEED = 300.0
-
+@export_range(0.0, 1.0) var squeak_chance: float = 0.002
 var picked_up: bool = false
 
+func _ready() -> void:
+	if Globalization.beeh:
+		# changes the sprite for the 
+		$Sprite2D.texture = preload("res://goat.png")
+		$Sprite2D.scale *= 5.8
+		#imcrine()
 func _process(delta: float) -> void:
 	splotch.global_position = get_global_mouse_position()
-func _physics_process(delta: float) -> void:
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var directionx := Input.get_axis("ui_left", "ui_right") #simplify this
-	if directionx:
-		velocity.x = directionx * SPEED
+func imcrine() -> void:
+	if randf() < squeak_chance:
+		if not squeak.playing:
+			squeak.play()
+func _physics_process(delta):
+	# makes the behh sound
+	if Globalization.beeh:
+		imcrine()
+	# a flying drone
+	const ACCEL = 600.0 #speeding
+	const FRICTION = 150.0 #slowing
+	const MAX_SPEED = 200.0 #this is so obvious
+	const GRAVITY = 250.0 #down without down press
+	const THRUST = -400.0 #up #must be more than gravity or gets stuck digging
+	const LIFT_FACTOR = 0.7 #dont go down when moving sideways
+	const TERMINAL_VELOCITY_UP = -200
+	const TERMINAL_VELOCITY_DOWN = 2000
+	#no down
+	var dir_x = Input.get_axis("ui_left", "ui_right")
+	var is_thrusting = Input.is_action_pressed("ui_up")
+	
+	#sideways
+	if dir_x != 0:
+		#move toward full speed
+		velocity.x = move_toward(velocity.x, dir_x * MAX_SPEED, ACCEL * delta)
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-	var directiony := Input.get_axis("ui_up", "ui_down")
-	if directiony:
-		velocity.y = directiony * SPEED
-	else:
-		velocity.y = move_toward(velocity.x, 0, SPEED)
+		#slow down
+		velocity.x = move_toward(velocity.x, 0, FRICTION * delta)
+	
+	#vertical stuffs
+	if is_thrusting:
+		velocity.y += THRUST * delta
+	
+	#terminal velocity
+	velocity.y = clampf(velocity.y, TERMINAL_VELOCITY_UP, TERMINAL_VELOCITY_DOWN)
+	#sideways lift
+	var lift = abs(velocity.x) * LIFT_FACTOR
+	var effective_gravity = max(0, GRAVITY - lift)
+	
+	velocity.y += effective_gravity * delta
+	
+	#stuck
+	if is_on_floor():
+		velocity.x = 0
+	
+	
+	if Input.is_action_just_pressed("ui_up") and is_on_floor():
+		velocity.y = -80 # jump
 
 	move_and_slide()
 func _input(event):
