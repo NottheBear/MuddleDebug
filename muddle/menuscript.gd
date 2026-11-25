@@ -1,9 +1,8 @@
 extends Control
 var stuppid = 0 
+
 var jiggle_physics_max = ["trouble ", "puddle ", "cuddle ", "double ", "couple "]
 
-func lsblk() -> void:
-	$Label.text = "muddle " + jiggle_physics_max.pick_random() + jiggle_physics_max.pick_random() + jiggle_physics_max.pick_random()
 func plzstopwithfunctionsluiz() -> void:
 	if Globalization.beeh:
 		$but.show()
@@ -13,7 +12,6 @@ func plzstopwithfunctionsluiz() -> void:
 		pass
 		
 func _ready() -> void:
-	lsblk()
 	plzstopwithfunctionsluiz()
 func stupid() -> void:
 	$Label2.show()

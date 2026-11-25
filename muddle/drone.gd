@@ -12,8 +12,9 @@ func _ready() -> void:
 		$Sprite2D.texture = preload("res://goat.png")
 		$Sprite2D.scale *= 5.8
 		#imcrine()
-func _process(delta: float) -> void:
-	splotch.global_position = get_global_mouse_position()
+func _process(_delta: float) -> void:
+	if splotch:
+		splotch.global_position = get_global_mouse_position()
 func imcrine() -> void:
 	if randf() < squeak_chance:
 		if not squeak.playing:
@@ -64,6 +65,7 @@ func _physics_process(delta):
 		velocity.y = -80 # jump
 
 	move_and_slide()
+
 func _input(event):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var crust = %Crust
