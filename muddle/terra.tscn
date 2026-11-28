@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://276dt5c8raqu" path="res://icon.svg" id="3_cp13g"]
 [ext_resource type="Texture2D" uid="uid://dey343ndndun1" path="res://mudsplotch.png" id="5_72v40"]
 [ext_resource type="AudioStream" uid="uid://bcwix1xesuxl0" path="res://goat-simulator-baa.mp3" id="5_it5d1"]
+[ext_resource type="PackedScene" uid="uid://dn65cmsi4wswe" path="res://fauna/rat.tscn" id="7_6toxg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_it8ie"]
 radius = 5.0
@@ -38,11 +39,12 @@ tile_map_data = PackedByteArray("AAAAAAAAAgAAAAAAAAACAAAAAgAAAAAAAAAEAAAAAgAAAAA
 tile_set = ExtResource("1_1vjfv")
 script = ExtResource("2_cp13g")
 drone = NodePath("../CharacterBody2D")
+rat_scene = ExtResource("7_6toxg")
 
 [node name="Timer" type="Timer" parent="Crust" unique_id=1570967744]
 autostart = true
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=919211603 node_paths=PackedStringArray("splotch")]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=919211603 node_paths=PackedStringArray("splotch") groups=["player"]]
 script = ExtResource("2_g4jik")
 splotch = NodePath("../Sprite2D")
 

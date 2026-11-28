@@ -1,7 +1,7 @@
 extends Control
 var stupid = 0 
 
-<<<<<<< HEAD
+
 var jiggle_physics_max = ["trouble ", "puddle ", "cuddle ", "double ", "couple "]
 
 func plzstopwithfunctionsluiz() -> void:
@@ -14,11 +14,10 @@ func plzstopwithfunctionsluiz() -> void:
 		
 func _ready() -> void:
 	plzstopwithfunctionsluiz()
-func stupid() -> void:
-	$Label2.show()
-	$Timer.start()
-=======
->>>>>>> 7fc3d862fb8f680a53e044539d4351ff44b54b46
+#func stupidshit() -> void:
+	#$Label2.show()
+	#$Timer.start()
+
 func _on_timer_timeout() -> void:
 	$Label2.hide()
 	$Sprite2D.hide()

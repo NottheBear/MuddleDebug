@@ -102,16 +102,15 @@ text = "please stop my ears hurt
 (removes the best eastereg ever)"
 
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Button" to="Control" method="_on_button_pressed"]
-=======
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2113438734]
 z_index = -99
 position = Vector2(576, 324)
 texture = ExtResource("7_ecwwl")
 
->>>>>>> 7fc3d862fb8f680a53e044539d4351ff44b54b46
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer/Button2" to="Control" method="_on_button_2_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/Button" to="Control/HBoxContainer/Button" method="_on_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/Button3" to="Control" method="_on_button_3_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/VBoxContainer2/Button" to="Control" method="_on_button_pressed"]
 [connection signal="timeout" from="Control/Timer" to="Control" method="_on_timer_timeout"]
 [connection signal="pressed" from="Control/but" to="Control" method="_on_but_pressed"]
+
