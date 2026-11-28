@@ -24,6 +24,13 @@ func _physics_process(delta: float) -> void:
 		velocity.y = move_toward(velocity.y, TERMINALVELOCITY, GRAVITY * delta)
 	if is_on_floor():
 		velocity.x = 0 # no ground movement
+	if velocity.x > 0:
+		$AnimatedSprite2D.frame = 2
+	elif velocity.x < 0:
+		$AnimatedSprite2D.frame = 1
+	else:
+		$AnimatedSprite2D.frame = 0
+		
 	move_and_slide()
 
 func _input(event):
