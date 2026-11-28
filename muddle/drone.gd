@@ -8,7 +8,7 @@ var picked_up: bool = false
 
 func _ready() -> void:
 	if Globalization.beeh:
-		# changes the sprite for the 
+		# changes the sprite for the goat
 		$Sprite2D.texture = preload("res://goat.png")
 		$Sprite2D.scale *= 5.8
 		#imcrine()
