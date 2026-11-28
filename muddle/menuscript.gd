@@ -4,20 +4,6 @@ var stupid = 0
 
 var jiggle_physics_max = ["trouble ", "puddle ", "cuddle ", "double ", "couple "]
 
-func plzstopwithfunctionsluiz() -> void:
-	if Globalization.beeh:
-		$but.show()
-		$AudioStreamPlayer.stream = preload("res://goat-simulator.mp3")
-		$AudioStreamPlayer.play()
-	else:
-		pass
-		
-func _ready() -> void:
-	plzstopwithfunctionsluiz()
-#func stupidshit() -> void:
-	#$Label2.show()
-	#$Timer.start()
-
 func _on_timer_timeout() -> void:
 	$Label2.hide()
 	$Sprite2D.hide()

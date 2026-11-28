@@ -6,23 +6,11 @@ const SPEED = 300.0
 @export_range(0.0, 1.0) var squeak_chance: float = 0.002
 var picked_up: bool = false
 
-func _ready() -> void:
-	if Globalization.beeh:
-		# changes the sprite for the goat
-		$Sprite2D.texture = preload("res://goat.png")
-		$Sprite2D.scale *= 5.8
-		#imcrine()
 func _process(_delta: float) -> void:
 	if splotch:
 		splotch.global_position = get_global_mouse_position()
-func imcrine() -> void:
-	if randf() < squeak_chance:
-		if not squeak.playing:
-			squeak.play()
+
 func _physics_process(delta):
-	# makes the behh sound
-	if Globalization.beeh:
-		imcrine()
 	# a flying drone
 	const ACCEL = 600.0 #speeding
 	const FRICTION = 150.0 #slowing
@@ -58,14 +46,11 @@ func _physics_process(delta):
 	
 	#stuck
 	if is_on_floor():
-<<<<<<< HEAD
 		velocity.x = 0
 	
 	
 	if Input.is_action_just_pressed("ui_up") and is_on_floor():
 		velocity.y = -80 # jump
-
-=======
 		velocity.x = 0 # no ground movement
 	if velocity.x > 0:
 		$AnimatedSprite2D.frame = 2
@@ -74,7 +59,6 @@ func _physics_process(delta):
 	else:
 		$AnimatedSprite2D.frame = 0
 		
->>>>>>> 0e300c93a4aecb1c6977479687a08fd25aa78ad5
 	move_and_slide()
 
 func _input(event):
