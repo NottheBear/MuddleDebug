@@ -19,5 +19,6 @@ shape = SubResource("RectangleShape2D_5ji6q")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1835202394]
 stream = ExtResource("3_rwo7c")
+max_distance = 200.0
 
 [node name="Timer" type="Timer" parent="." unique_id=645123680]

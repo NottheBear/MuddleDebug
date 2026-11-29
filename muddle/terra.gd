@@ -53,7 +53,6 @@ func maketerrain():
 				set_cell(Vector2i(x,y), water_source, null_atlas)
 			else:
 				set_cell(Vector2i(x,y), water_source, water_atlas)
-
 func water_timer():
 	var watertime = $Timer
 	watertime.timeout.connect(func():
@@ -77,17 +76,14 @@ func drone_box():
 	var tile_size = 32
 	drone.global_position = Vector2((randomx * tile_size)+16, (5 * tile_size)+16)
 func spawn_rats() -> void:
-	var drone_cell = local_to_map(to_local(drone.global_position))
-	for attempt in range(100):
-		var x = drone_cell.x + randi_range(-10, 10)
-		var y = drone_cell.y + randi_range(-10, 10)
-		var cell = Vector2i(x, y)
-		
-		if get_cell_source_id(cell) == 1:  # -1 = empty tile
-			var rat = rat_scene.instantiate()
-			for i in range(randi_range(1,12)):
-				add_child(rat)
-			rat.cave_map = self
-			rat.muds_source_id = mud_source
-			rat.global_position = to_global(map_to_local(cell))
-			rat.z_index = 10
+	if rat_scene == null:
+		return
+	var mud_cells = get_used_cells_by_id(mud_source)
+	for i in range(randi_range(12, 60)):
+		var cell = mud_cells.pick_random()
+		var rat = rat_scene.instantiate()
+		add_child(rat)
+		rat.cave_map = self
+		rat.muds_source_id = mud_source
+		rat.global_position = to_global(map_to_local(cell))
+		rat.z_index = 10
